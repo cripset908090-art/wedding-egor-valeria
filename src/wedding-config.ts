@@ -38,11 +38,10 @@ export const WEDDING = {
   // Timeline events
   timeline: [
     { time: "13:00", title: "Welcome zone",        side: "right" as const },
-    { time: "14:00", title: "Церемонія кохання",   side: "left"  as const },
-    { time: "15:30", title: "Банкет",               side: "right" as const },
-    { time: "19:00", title: "Танець молодят",       side: "left"  as const },
-    { time: "20:00", title: "Торт і солодкі миті", side: "right" as const },
-    { time: "22:00", title: "Завершення вечора",    side: "left"  as const },
+    { time: "15:30", title: "Банкет",               side: "left"  as const },
+    { time: "19:00", title: "Танець молодят",       side: "right" as const },
+    { time: "20:00", title: "Торт і солодкі миті", side: "left"  as const },
+    { time: "22:00", title: "Завершення вечора",    side: "right" as const },
   ],
 
   // Dress code — palette colors shown as swatches + photos
