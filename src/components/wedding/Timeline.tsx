@@ -38,6 +38,14 @@ const icons = [
     <circle cx="35" cy="43" r="3" />
     <circle cx="48" cy="43" r="3" />
   </svg>,
+  // Moon & stars (end of evening)
+  <svg key="moon" viewBox="0 0 70 70" width="70" height="70" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M38 15 Q22 20 22 35 Q22 50 38 55 Q24 55 18 45 Q12 35 18 25 Q24 15 38 15 Z" />
+    <circle cx="50" cy="18" r="2" fill="hsl(var(--wedding-brown))" />
+    <circle cx="58" cy="30" r="1.5" fill="hsl(var(--wedding-brown))" />
+    <circle cx="46" cy="38" r="1.5" fill="hsl(var(--wedding-brown))" />
+    <path d="M52 14 L52 10 M48 16 L45 13 M56 16 L59 13" />
+  </svg>,
 ];
 
 export function Timeline() {
@@ -58,12 +66,12 @@ export function Timeline() {
         <div className="absolute left-1/2 top-0 bottom-0 -translate-x-1/2 pointer-events-none" style={{ width: "2px" }}>
           <svg
             className="w-full h-full"
-            viewBox="0 0 20 600"
+            viewBox="0 0 20 750"
             preserveAspectRatio="none"
             fill="none"
           >
             <path
-              d="M10 0 C 20 100, 0 150, 10 200 C 20 250, 0 300, 10 350 C 20 400, 0 450, 10 500 C 20 550, 0 580, 10 600"
+              d="M10 0 C 20 100, 0 150, 10 200 C 20 250, 0 300, 10 350 C 20 400, 0 450, 10 500 C 20 550, 0 600, 10 650 C 20 700, 0 730, 10 750"
               stroke="hsl(var(--wedding-brown) / 0.4)"
               strokeWidth="1.5"
               strokeLinecap="round"
@@ -109,7 +117,7 @@ export function Timeline() {
                 style={{
                   width: "12px",
                   height: "12px",
-                  background: index === 3 ? "hsl(var(--wedding-brown))" : "hsl(var(--wedding-cream))",
+                  background: index === 4 ? "hsl(var(--wedding-brown))" : "hsl(var(--wedding-cream))",
                   border: "2px solid hsl(var(--wedding-brown))",
                 }}
               />
