@@ -1,5 +1,53 @@
 import { WEDDING } from "@/wedding-config";
 
+// Simple SVG icons for timeline events (hand-drawn style)
+const icons = [
+  // Champagne glass
+  <svg key="glass" viewBox="0 0 60 80" width="60" height="80" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20 10 Q15 30 22 45 Q28 55 30 55 Q32 55 38 45 Q45 30 40 10 Z" />
+    <line x1="30" y1="55" x2="30" y2="68" />
+    <line x1="20" y1="68" x2="40" y2="68" />
+    <path d="M24 20 Q28 16 32 20" />
+    <circle cx="36" cy="18" r="2" fill="hsl(var(--wedding-brown))" />
+  </svg>,
+  // Wedding rings
+  <svg key="rings" viewBox="0 0 80 50" width="80" height="50" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round">
+    <ellipse cx="28" cy="28" rx="18" ry="12" />
+    <ellipse cx="48" cy="28" rx="18" ry="12" />
+    <path d="M22 20 Q28 14 34 20" />
+    <path d="M42 20 Q48 14 54 20" />
+  </svg>,
+  // Dinner plate
+  <svg key="plate" viewBox="0 0 70 70" width="70" height="70" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round">
+    <circle cx="35" cy="35" r="28" />
+    <circle cx="35" cy="35" r="20" />
+    <path d="M28 30 Q35 20 42 30" />
+    <path d="M30 22 L30 18" />
+    <path d="M35 20 L35 16" />
+    <path d="M40 22 L40 18" />
+  </svg>,
+  // Cake
+  <svg key="cake" viewBox="0 0 70 80" width="70" height="80" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="12" y="35" width="46" height="30" rx="2" />
+    <rect x="20" y="20" width="30" height="15" rx="2" />
+    <path d="M12 50 Q20 45 28 50 Q36 55 44 50 Q52 45 58 50" />
+    <line x1="35" y1="20" x2="35" y2="14" />
+    <circle cx="35" cy="13" r="2" fill="hsl(var(--wedding-brown))" />
+    <path d="M28 35 Q32 28 36 35" />
+    <circle cx="22" cy="43" r="3" />
+    <circle cx="35" cy="43" r="3" />
+    <circle cx="48" cy="43" r="3" />
+  </svg>,
+  // Moon & stars (end of evening)
+  <svg key="moon" viewBox="0 0 70 70" width="70" height="70" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M38 15 Q22 20 22 35 Q22 50 38 55 Q24 55 18 45 Q12 35 18 25 Q24 15 38 15 Z" />
+    <circle cx="50" cy="18" r="2" fill="hsl(var(--wedding-brown))" />
+    <circle cx="58" cy="30" r="1.5" fill="hsl(var(--wedding-brown))" />
+    <circle cx="46" cy="38" r="1.5" fill="hsl(var(--wedding-brown))" />
+    <path d="M52 14 L52 10 M48 16 L45 13 M56 16 L59 13" />
+  </svg>,
+];
+
 export function Timeline() {
   return (
     <section className="paper-texture py-16 px-4">
@@ -32,13 +80,18 @@ export function Timeline() {
         </div>
 
         {WEDDING.timeline.map((item, index) => {
+          const isRight = item.side === "right";
           return (
             <div
               key={index}
-              className={`flex items-center mb-10 reveal reveal-delay-${index + 1}`}
+              className={`flex items-center mb-12 reveal reveal-delay-${index + 1}`}
+              style={{ flexDirection: isRight ? "row" : "row-reverse" }}
             >
               {/* Text side */}
-              <div className="flex-1" style={{ textAlign: "left", paddingLeft: "1.5rem" }}>
+              <div
+                className="flex-1"
+                style={{ textAlign: isRight ? "left" : "right", padding: isRight ? "0 2rem 0 0" : "0 0 0 2rem" }}
+              >
                 <div
                   className="font-script"
                   style={{
@@ -68,6 +121,14 @@ export function Timeline() {
                   border: "2px solid hsl(var(--wedding-brown))",
                 }}
               />
+
+              {/* Icon side */}
+              <div
+                className="flex-1 flex"
+                style={{ justifyContent: isRight ? "flex-start" : "flex-end", padding: isRight ? "0 0 0 2rem" : "0 2rem 0 0" }}
+              >
+                <div style={{ opacity: 0.8 }}>{icons[index]}</div>
+              </div>
             </div>
           );
         })}
