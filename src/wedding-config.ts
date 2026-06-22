@@ -30,10 +30,10 @@ export const WEDDING = {
     "Саме тому ми хочемо запросити вас на день, який стане початком нашої сімейної історії. Для нас буде великою радістю бачити вас поруч у цей особливий момент.",
 
   // Hero photo — couple holding hands
-  heroPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/abd3461b-7ba0-40.png",
+  heroPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/ab25a139-8101-4e.jpg",
 
   // Final section photo
-  finalPhoto: "https://images.unsplash.com/photo-1519741497674-611481863552?w=1200&q=85",
+  finalPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/67ea75ba-f460-47.png",
 
   // Timeline events
   timeline: [
@@ -44,7 +44,7 @@ export const WEDDING = {
   ],
 
   // Dress code — palette colors shown as swatches + photos
-  dresscodeText: "Ми будемо дуже вдячні, якщо ви підтримаєте атмосферу свята та оберете ваші вбрання у таких кольорах:",
+  dresscodeText: "Ми будемо вдячні, якщо ви підтримаєте атмосферу свята та оберете ваші вбрання у таких кольорах:",
   dresscodeColors: [
     { name: "Темний",  color: "#3C281D" },
     { name: "Коричн.", color: "#5E3C30" },
