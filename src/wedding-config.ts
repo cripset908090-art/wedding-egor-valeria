@@ -40,18 +40,17 @@ export const WEDDING = {
     { time: "13:00", title: "Welcome zone",        side: "right" as const },
     { time: "14:00", title: "Церемонія кохання",   side: "left"  as const },
     { time: "15:30", title: "Банкет",               side: "right" as const },
-    { time: "20:00", title: "Торт і солодкі миті", side: "left"  as const },
-    { time: "22:00", title: "Завершення вечора",    side: "right" as const },
+    { time: "19:00", title: "Танець молодят",       side: "left"  as const },
+    { time: "20:00", title: "Торт і солодкі миті", side: "right" as const },
+    { time: "22:00", title: "Завершення вечора",    side: "left"  as const },
   ],
 
   // Dress code — palette colors shown as swatches + photos
   dresscodeText: "Ми будемо дуже вдячні, якщо ви підтримаєте атмосферу свята та оберете ваші вбрання у таких кольорах:",
   dresscodeColors: [
-    { name: "Пудра",   color: "#e8d5c4" },
-    { name: "Беж",     color: "#d4b896" },
-    { name: "Крем",    color: "#f0e8d8" },
-    { name: "Пісок",   color: "#c9aa88" },
-    { name: "Мокко",   color: "#8b6f5e" },
+    { name: "Темний",  color: "#3C281D" },
+    { name: "Коричн.", color: "#5E3C30" },
+    { name: "Теракот", color: "#8D6A56" },
   ],
   dresscodePhotos: [
     "https://images.unsplash.com/photo-1594938298603-c8148c4b4057?w=600&q=80",
