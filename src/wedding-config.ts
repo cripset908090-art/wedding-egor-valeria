@@ -18,8 +18,8 @@ export const WEDDING = {
 
   // Venue
   venueName: "Замок Видубичі",
-  venueAddress: "Київ, вул. Видубицька, 40",
-  venueMapUrl: "https://www.google.com/maps/search/Замок+Видубичі+Київ",
+  venueAddress: "Набережно-Печерська дорога 5",
+  venueMapUrl: "https://maps.app.goo.gl/CAqwbUye7BGTcKvb8",
   venuePhoto: "https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?w=600&q=80",
 
   // Texts
@@ -37,10 +37,10 @@ export const WEDDING = {
 
   // Timeline events
   timeline: [
-    { time: "13:00", title: "Початок свята та фуршет", side: "right" as const },
-    { time: "14:00", title: "Церемонія кохання",       side: "left"  as const },
-    { time: "15:30", title: "Святкова вечеря",          side: "right" as const },
-    { time: "20:30", title: "Торт і солодкі миті",      side: "left"  as const },
+    { time: "13:00", title: "Welcome zone",       side: "right" as const },
+    { time: "14:00", title: "Церемонія кохання",  side: "left"  as const },
+    { time: "15:30", title: "Банкет",              side: "right" as const },
+    { time: "20:30", title: "Торт і солодкі миті", side: "left"  as const },
   ],
 
   // Dress code — palette colors shown as swatches + photos
