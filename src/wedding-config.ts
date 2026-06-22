@@ -4,17 +4,17 @@
 
 export const WEDDING = {
   // Bride & Groom
-  groomName: "Віктор",
-  brideName: "Марія",
-  groomNameEn: "Victor",
-  brideNameEn: "Maria",
+  groomName: "Єгор",
+  brideName: "Валерія",
+  groomNameEn: "Egor",
+  brideNameEn: "Valeria",
 
   // Date
-  weddingDate: new Date("2026-09-26T13:00:00"),
-  weddingDateDisplay: "26.09.2026",
+  weddingDate: new Date("2026-09-05T13:00:00"),
+  weddingDateDisplay: "05.09.2026",
   weddingYear: "2026",
   weddingMonth: "Вересень",
-  weddingDay: 26,
+  weddingDay: 5,
 
   // Venue
   venueName: "«MAKIS»",
