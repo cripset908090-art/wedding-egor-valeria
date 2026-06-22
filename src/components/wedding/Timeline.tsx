@@ -19,19 +19,7 @@ const icons = [
     <path d="M35 20 L35 16" />
     <path d="M40 22 L40 18" />
   </svg>,
-  // 2 — Танець молодят: dancing couple
-  <svg key="dance" viewBox="0 0 80 90" width="80" height="90" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="28" cy="14" r="6" />
-    <circle cx="52" cy="14" r="6" />
-    <path d="M28 20 Q24 30 26 42 Q28 50 32 56" />
-    <path d="M28 20 Q32 28 38 32 Q44 28 52 20" />
-    <path d="M52 20 Q56 30 54 42 Q52 50 48 56" />
-    <path d="M26 42 L20 58" />
-    <path d="M32 56 L30 70" />
-    <path d="M54 42 L60 58" />
-    <path d="M48 56 L50 70" />
-  </svg>,
-  // 3 — Торт: cake
+  // 2 — Торт: cake
   <svg key="cake" viewBox="0 0 70 80" width="70" height="80" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="12" y="35" width="46" height="30" rx="2" />
     <rect x="20" y="20" width="30" height="15" rx="2" />
@@ -43,7 +31,7 @@ const icons = [
     <circle cx="35" cy="43" r="3" />
     <circle cx="48" cy="43" r="3" />
   </svg>,
-  // 4 — Завершення вечора: moon & stars
+  // 3 — Завершення вечора: moon & stars
   <svg key="moon" viewBox="0 0 70 70" width="70" height="70" fill="none" stroke="hsl(var(--wedding-brown))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <path d="M38 15 Q22 20 22 35 Q22 50 38 55 Q24 55 18 45 Q12 35 18 25 Q24 15 38 15 Z" />
     <circle cx="50" cy="18" r="2" fill="hsl(var(--wedding-brown))" />
@@ -117,7 +105,7 @@ export function Timeline() {
                 style={{
                   width: "12px",
                   height: "12px",
-                  background: index === 4 ? "hsl(var(--wedding-brown))" : "hsl(var(--wedding-cream))",
+                  background: index === 3 ? "hsl(var(--wedding-brown))" : "hsl(var(--wedding-cream))",
                   border: "2px solid hsl(var(--wedding-brown))",
                 }}
               />
