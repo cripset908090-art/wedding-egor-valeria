@@ -17,17 +17,17 @@ export const WEDDING = {
   weddingDay: 5,
 
   // Venue
-  venueName: "«MAKIS»",
-  venueAddress: "Trębki Nowe 89, 05-170, Польща",
-  venueMapUrl: "https://www.google.com/maps/search/Trębki+Nowe+89+05-170",
-  venuePhoto: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=600&q=80",
+  venueName: "Замок Видубичі",
+  venueAddress: "Київ, вул. Видубицька, 40",
+  venueMapUrl: "https://www.google.com/maps/search/Замок+Видубичі+Київ",
+  venuePhoto: "https://images.unsplash.com/photo-1533154683836-84ea7a0bc310?w=600&q=80",
 
   // Texts
   invitationTitle: "Дорогі рідні та друзі!",
   invitationText1:
-    "Незабаром у нашому житті відбудеться важлива подія — наше весілля!",
+    "Кажуть, що найцінніші моменти життя потрібно ділити з найдорожчими людьми.",
   invitationText2:
-    "Ми віримо та сподіваємося, що цей день стане гарним початком довгого та щасливого життя.",
+    "Саме тому ми хочемо запросити вас на день, який стане початком нашої сімейної історії. Для нас буде великою радістю бачити вас поруч у цей особливий момент.",
 
   // Hero photo — couple holding hands
   heroPhoto: "https://images.unsplash.com/photo-1606216794079-73c19b15523d?w=1200&q=85",
