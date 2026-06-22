@@ -33,7 +33,7 @@ export const WEDDING = {
   heroPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/ab25a139-8101-4e.jpg",
 
   // Final section photo
-  finalPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/67ea75ba-f460-47.png",
+  finalPhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/4bbabb2b-be00-4d.jpg",
 
   // Timeline events
   timeline: [
