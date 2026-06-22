@@ -20,7 +20,7 @@ export const WEDDING = {
   venueName: "Замок Видубичі",
   venueAddress: "Набережно-Печерська дорога 5",
   venueMapUrl: "https://maps.app.goo.gl/CAqwbUye7BGTcKvb8",
-  venuePhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/zamok_vydubichi_ab5d7577.png",
+  venuePhoto: "https://grazia-prod.oss-ap-southeast-1.aliyuncs.com/resources/uid_100117646/275f740d-4ac0-42.png",
 
   // Texts
   invitationTitle: "Дорогі рідні та друзі!",
