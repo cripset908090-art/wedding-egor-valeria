@@ -40,7 +40,7 @@ export function Location() {
         >
           <img
             src={WEDDING.venuePhoto}
-            alt={WEDDING.venueName}
+            alt={https://maps.app.goo.gl/CAqwbUye7BGTcKvb8}
             className="w-full h-40 object-cover"
             loading="lazy"
           />
