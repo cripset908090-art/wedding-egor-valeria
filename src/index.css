@@ -5,88 +5,61 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Wedding Brown Palette */
+    --background: 37 27% 91%;
+    --foreground: 15 76% 13%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 37 27% 95%;
+    --card-foreground: 15 76% 13%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 37 27% 95%;
+    --popover-foreground: 15 76% 13%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 15 76% 13%;
+    --primary-foreground: 37 30% 93%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 35 25% 85%;
+    --secondary-foreground: 15 76% 13%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 35 20% 88%;
+    --muted-foreground: 15 40% 35%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 35 25% 80%;
+    --accent-foreground: 15 76% 13%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 37 30% 93%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 35 20% 78%;
+    --input: 35 20% 78%;
+    --ring: 15 76% 13%;
 
     --radius: 0.5rem;
 
+    /* Wedding custom tokens */
+    --wedding-dark: 15 93% 10%;
+    --wedding-brown: 15 76% 13%;
+    --wedding-medium: 15 55% 25%;
+    --wedding-cream: 37 27% 91%;
+    --wedding-cream-dark: 35 23% 85%;
+    --wedding-silver: 0 0% 75%;
+    --wedding-paper: 37 30% 93%;
+
+    --font-script: 'Great Vibes', cursive;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-display: 'Cinzel', serif;
+
+    --shadow-elegant: 0 8px 32px -8px hsl(var(--wedding-brown) / 0.4);
+    --shadow-card: 0 4px 20px hsl(var(--wedding-brown) / 0.15);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -98,6 +71,12 @@
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-serif);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-script);
   }
 }
 
@@ -105,5 +84,157 @@ html,
 body,
 #root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
 }
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--wedding-cream));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--wedding-medium));
+  border-radius: 3px;
+}
+
+/* Paper texture overlay */
+.paper-texture {
+  position: relative;
+  background-color: hsl(var(--wedding-cream));
+}
+.paper-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+.paper-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Script font utility */
+.font-script {
+  font-family: var(--font-script);
+}
+.font-serif-elegant {
+  font-family: var(--font-serif);
+}
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Envelope animation */
+.envelope-wrap {
+  perspective: 1200px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.envelope-open .envelope-flap {
+  transform: perspective(1200px) rotateX(-175deg);
+}
+
+.invitation-slide {
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s, opacity 0.8s ease 0.6s;
+  transform: translateY(100px);
+  opacity: 0;
+}
+
+.envelope-open .invitation-slide {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Wax seal pulse */
+@keyframes sealPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 hsl(var(--wedding-silver) / 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 12px hsl(var(--wedding-silver) / 0); }
+}
+
+.seal-btn {
+  animation: sealPulse 2.5s ease-in-out infinite;
+}
+
+/* Fade in on scroll */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.fade-in-up-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-up-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-up-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-in-up-delay-4 { animation-delay: 0.5s; opacity: 0; }
+
+/* Countdown numbers */
+.countdown-number {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1;
+}
+
+/* Timeline line */
+.timeline-line {
+  stroke: hsl(var(--wedding-brown));
+  stroke-width: 1.5;
+  fill: none;
+  stroke-dasharray: 8 4;
+}
+
+/* Music player range */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: hsl(var(--wedding-medium) / 0.3);
+  height: 3px;
+  border-radius: 2px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(var(--wedding-brown));
+  margin-top: -4.5px;
+}
+
+/* Carousel */
+.carousel-track {
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scroll reveal — visible class added by IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.35s; }
+.reveal-delay-4 { transition-delay: 0.5s; }

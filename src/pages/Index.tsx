@@ -1,20 +1,76 @@
-import { useTranslation } from "react-i18next";
+import { useState, useRef, useEffect } from "react";
+import { EnvelopeCover } from "@/components/wedding/EnvelopeCover";
+import { HeroPhoto } from "@/components/wedding/HeroPhoto";
+import { MusicPlayer } from "@/components/wedding/MusicPlayer";
+import { InvitationLetter } from "@/components/wedding/InvitationLetter";
+import { WeddingCalendar } from "@/components/wedding/WeddingCalendar";
+import { Location } from "@/components/wedding/Location";
+import { Timeline } from "@/components/wedding/Timeline";
+import { DressCode } from "@/components/wedding/DressCode";
+import { Countdown } from "@/components/wedding/Countdown";
+import { Wishes } from "@/components/wedding/Wishes";
+import { RSVPForm } from "@/components/wedding/RSVPForm";
+import { FinalSection } from "@/components/wedding/FinalSection";
 
 const Index = () => {
-  const { t } = useTranslation();
+  const [envelopeOpened, setEnvelopeOpened] = useState(false);
+  const [contentVisible, setContentVisible] = useState(false);
+  const rsvpRef = useRef<HTMLElement>(null);
+
+  const handleEnvelopeOpen = () => {
+    setEnvelopeOpened(true);
+    setTimeout(() => {
+      setContentVisible(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 200);
+  };
+
+  const scrollToRSVP = () => {
+    rsvpRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  // Setup IntersectionObserver for reveal animations
+  useEffect(() => {
+    if (!contentVisible) return;
+    const els = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [contentVisible]);
 
   return (
-    <div className="relative flex h-full w-full flex-col bg-gradient-to-b from-[#4E54C8] to-[#A8C0FF] p-[32px] max-md:pb-[32px] max-md:pl-[20px] max-md:pr-[20px] max-md:pt-[32px]">
-      <div className="text-[26px] text-white max-md:text-[22px]">
-        {t("common.appName")}
-      </div>
-      <div className="flex h-full flex-1 flex-col items-center justify-center">
-        <div className="text-center text-[48px] text-white max-md:text-[26px]">
-          {t("home.hero.title")}
-        </div>
-        <div className="text-center text-[24px] text-white max-md:text-[16px]">
-          {t("home.hero.subtitle")}
-        </div>
+    <div style={{ minHeight: "100vh", background: "hsl(var(--wedding-cream))" }}>
+      {/* Envelope cover — always mounted, hides when opened */}
+      {!envelopeOpened && <EnvelopeCover onOpen={handleEnvelopeOpen} />}
+
+      {/* Main content */}
+      <div
+        style={{
+          opacity: contentVisible ? 1 : 0,
+          transition: "opacity 0.8s ease",
+          pointerEvents: contentVisible ? "auto" : "none",
+        }}
+      >
+        <HeroPhoto />
+        <MusicPlayer />
+        <InvitationLetter />
+        <WeddingCalendar />
+        <Location />
+        <Timeline />
+        <DressCode />
+        <Countdown onRSVP={scrollToRSVP} />
+        <Wishes />
+        <RSVPForm ref={rsvpRef} />
+        <FinalSection />
       </div>
     </div>
   );
