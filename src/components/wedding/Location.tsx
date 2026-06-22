@@ -43,6 +43,7 @@ export function Location() {
             alt={WEDDING.venueName}
             className="w-full h-40 object-cover"
             loading="lazy"
+            crossOrigin="anonymous"
           />
         </div>
 
