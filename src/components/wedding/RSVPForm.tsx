@@ -3,17 +3,28 @@ import type { Ref } from "react";
 import { WEDDING } from "@/wedding-config";
 import { CheckCircle } from "lucide-react";
 
+const WEBHOOK_URL =
+  "https://script.google.com/macros/s/AKfycbyv-ere_Gpdok8Le3b_wojnFvfZiG_V3erucFLhLJckJL2M2K3aLyEQlqMHbJnncsCa/exec";
+
 export const RSVPForm = forwardRef<HTMLElement>((_, ref) => {
   const [name, setName] = useState("");
   const [attending, setAttending] = useState<"yes" | "no" | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !attending) return;
-    // In production, send to backend / Google Sheet / email service
-    console.log("RSVP:", { name, attending });
-    setSubmitted(true);
+    try {
+      const response = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, attending }),
+      });
+      if (!response.ok) throw new Error("Request failed");
+      setSubmitted(true);
+    } catch {
+      alert("Не вдалося відправити відповідь. Спробуйте ще раз.");
+    }
   };
 
   return (
