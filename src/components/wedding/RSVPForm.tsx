@@ -4,7 +4,7 @@ import { WEDDING } from "@/wedding-config";
 import { CheckCircle } from "lucide-react";
 
 const WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbyv-ere_Gpdok8Le3b_wojnFvfZiG_V3erucFLhLJckJL2M2K3aLyEQlqMHbJnncsCa/exec";
+  "https://script.google.com/macros/s/AKfycbwM1RAm0WPLrI3-FrVla1f66Nk38Yg3sA_FrZ2slw532XKPfkIn5Gh6Rz7cD8BpD04h/exec";
 
 export const RSVPForm = forwardRef<HTMLElement>((_, ref) => {
   const [name, setName] = useState("");
@@ -15,12 +15,11 @@ export const RSVPForm = forwardRef<HTMLElement>((_, ref) => {
     e.preventDefault();
     if (!name.trim() || !attending) return;
     try {
-      const response = await fetch(WEBHOOK_URL, {
+      await fetch(WEBHOOK_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, attending }),
+        mode: "no-cors",
+        body: new URLSearchParams({ name, attending }),
       });
-      if (!response.ok) throw new Error("Request failed");
       setSubmitted(true);
     } catch {
       alert("Не вдалося відправити відповідь. Спробуйте ще раз.");
