@@ -73,6 +73,6 @@ export const WEDDING = {
   // Recommended: Upload an MP3 to Google Drive and use direct link
   // Or use any royalty-free music URL
   // ============================================================
-  musicUrl: "https://cs1.mp3.pm/download/201157700/L2Y4ZDhqbG5ycjM5Z0VBbmhEa21KdWVWOWxiWm5JdE9aODhzMXFrUkNYdmdic2JOY1ZXcFE2cXJvK1pTL0tiL1BqRXJ6N1BvRncrQlNFMC9qQVJqcVJ4cDRYNUZ0dktseDlMVEJqbEM0TjNiTGdRNVZvbFYzRHFFY0JmQytubHU/lana_del_ray_-_say_yes_to_heaven_(mp3.pm).mp3",
+  musicUrl: "/music/wedding.mp3",
   musicTitle: "Lana Del Rey — Say Yes To Heaven",
 };
