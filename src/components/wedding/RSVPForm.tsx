@@ -4,7 +4,7 @@ import { WEDDING } from "@/wedding-config";
 import { CheckCircle } from "lucide-react";
 
 const WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycbwM1RAm0WPLrI3-FrVla1f66Nk38Yg3sA_FrZ2slw532XKPfkIn5Gh6Rz7cD8BpD04h/exec";
+  "https://script.google.com/macros/s/AKfycbx-NlaCspNfwaMAMQyxBX7kKWvZ1yqkPLpgaKnD2Qgp6unizjK4eDX_tIEaiXpn8-fq/exec";
 
 export const RSVPForm = forwardRef<HTMLElement>((_, ref) => {
   const [name, setName] = useState("");
